@@ -1,15 +1,15 @@
 # Goal Sequencer: Devpost submission text
 
-Fields marked [TODO] must be filled in after deploying. Do not submit with them unresolved.
+Only the demo video link is still [TODO].
 
 **Project name:** Goal Sequencer
 **Tagline:** Turn a big goal into steps in the right order, so you always know what to do first.
 **Category:** Apps for Business Teams
 **Bonus prize:** Best Agents (Rovo/Assignable agents)
 **Built with:** Atlassian Forge, Forge Custom UI, React, Vite, Node.js, Rovo agent (`rovo:agent`), Rovo actions, Forge key-value storage, Jira REST API
-**Repository:** [TODO: public GitHub link]
+**Repository:** https://github.com/I1EA/goal-sequencer
 **Test site (already installed, development environment):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/f6fb0e95-9de2-4af2-a2ec-1fc7113076e2)
-**Installation link for judges:** [TODO: link from the developer console, Distribution page (app id 20616493-0c8c-4227-b512-585c200f74fe)]
+**Installation link for judges:** https://developer.atlassian.com/console/install/20616493-0c8c-4227-b512-585c200f74fe?signature=AYABeKMlXhXXScjjbIiM7UT4ktgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB6VbRDAd7GBpD9SdYGyqVhwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDObcuhJhn2xdiGupIQIBEIA7Kzy0NxsBg51rWmZt8ZPh0bWWVdeEH3eYpCuUWdPB5sZneXdK9sluKBu06domqPAz8bfeXbidA%2B0tcHYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGN1Hbf064bHnCmq3iaKJK3AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpdwTc9BbU%2FtPLGMhAgEQgDuyxuJW%2FitbDKvxizJjpFF1IW6FUiFSWMjeqKKDyjB%2FKSf8BZsfq%2FNUDtsBHoVtk6zMXJtSukcpm6RMmgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdivRaAr6r0i7RI5qDPypPQAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwNDgndxtT8HaYwKTsCARCAOySXoQE8RN8%2Fb2mF%2FQjkPJg9DJdcKFpxt%2Fx71lOEu7XRnf9%2FQ8AYByRUiOLSYW8JmkeN%2BdNPLX7BfZ0oAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPh%2BvtiDfYCaN%2BkYk%2Fezf4v%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVQ6uopvOiaKsNfFo0IUcFpZIYyIU3kDEhDUlZ3Q7%2Bf0iFMPQDMPoU2hGHle8wmQXRPGjmqhsxgMbPy47Fbp5wpjE%3D&product=jira
 **Demo video (YouTube, under 5 minutes):** [TODO]
 
 ## Inspiration
