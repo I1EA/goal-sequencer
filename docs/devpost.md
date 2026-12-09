@@ -8,7 +8,8 @@ Fields marked [TODO] must be filled in after deploying. Do not submit with them 
 **Bonus prize:** Best Agents (Rovo/Assignable agents)
 **Built with:** Atlassian Forge, Forge Custom UI, React, Vite, Node.js, Rovo agent (`rovo:agent`), Rovo actions, Forge key-value storage, Jira REST API
 **Repository:** [TODO: public GitHub link]
-**Installation link for judges:** [TODO: link from the developer console, Distribution page]
+**Test site (already installed, development environment):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/f6fb0e95-9de2-4af2-a2ec-1fc7113076e2)
+**Installation link for judges:** [TODO: link from the developer console, Distribution page (app id 20616493-0c8c-4227-b512-585c200f74fe)]
 **Demo video (YouTube, under 5 minutes):** [TODO]
 
 ## Inspiration
