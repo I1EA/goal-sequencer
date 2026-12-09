@@ -1,0 +1,17 @@
+{
+  "goal": "Save $10,000 in a year",
+  "realityCheck": {
+    "verdict": "stretch",
+    "summary": "That is about $834 a month. It is possible only if monthly income minus fixed costs is at least that. Assumption: no one-off large expenses this year."
+  },
+  "shortTerm": [
+    { "id": "S1", "title": "List monthly income and fixed costs", "description": "Done when there is one table with every income and fixed cost line.", "durationDays": 3 },
+    { "id": "S2", "title": "Work out the real monthly savings figure", "description": "Done when the number is written down and is at least 834, or the goal is reduced.", "durationDays": 2, "dependsOn": ["S1"] },
+    { "id": "S3", "title": "Open a separate savings account", "durationDays": 7, "dependsOn": ["S2"] },
+    { "id": "S4", "title": "Set up an automatic monthly transfer", "durationDays": 3, "dependsOn": ["S3"] }
+  ],
+  "longTerm": [
+    { "id": "L1", "title": "Reach $5,000 saved", "durationDays": 180, "supportedBy": ["S4"] },
+    { "id": "L2", "title": "Reach $10,000 saved", "durationDays": 180, "supportedBy": ["S4"], "dependsOn": ["L1"] }
+  ]
+}

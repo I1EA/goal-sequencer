@@ -1,0 +1,82 @@
+modules:
+  jira:globalPage:
+    - key: goal-sequencer-page
+      title: Goal Sequencer
+      resource: main
+      resolver:
+        function: resolver
+  rovo:agent:
+    - key: goal-sequencer-agent
+      name: Goal Sequencer
+      description: Turns a big goal into a Reality Check, short-term actions (30 days or less) and long-term milestones, ordered by dependency so you know what to do first.
+      prompt: resource:agent-resource;prompts/agent-prompt.txt
+      conversationStarters:
+        - Plan this goal - Save $10,000 in a year
+        - Plan this goal - Launch a marketing campaign
+        - Is my goal realistic, and what do I do first?
+      actions:
+        - validate-plan
+        - save-plan
+        - create-jira-issues
+  action:
+    - key: validate-plan
+      name: Validate plan
+      function: validate-plan-fn
+      actionVerb: GET
+      description: Checks a goal plan against the Goal Sequencer rules (short-term 30 days or less, long-term has short-term support, no cycles) and returns errors to fix or the dependency order. Call before showing any plan.
+      inputs:
+        planJson:
+          title: Plan JSON
+          type: string
+          required: true
+          description: "The whole plan as one JSON string with goal, realityCheck, shortTerm and longTerm."
+    - key: save-plan
+      name: Save plan
+      function: save-plan-fn
+      actionVerb: CREATE
+      description: Saves a valid plan for the current user so it shows on the Goal Sequencer page in Jira. Only call after the user agreed to save. Returns a planId.
+      inputs:
+        planJson:
+          title: Plan JSON
+          type: string
+          required: true
+          description: "The same plan JSON that passed validate-plan."
+    - key: create-jira-issues
+      name: Create Jira issues from plan
+      function: create-issues-fn
+      actionVerb: CREATE
+      description: Creates one Jira issue per plan item in dependency order, linked with is blocked by. Only call when the user asked for issues, using the planId from save-plan and a project key the user gave. Works once per plan.
+      inputs:
+        planId:
+          title: Plan id
+          type: string
+          required: true
+          description: "The planId returned by save-plan."
+        projectKey:
+          title: Jira project key
+          type: string
+          required: true
+          description: "The key of the Jira project, for example ABC. Ask the user if unknown."
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: validate-plan-fn
+      handler: index.validatePlanAction
+    - key: save-plan-fn
+      handler: index.savePlanAction
+    - key: create-issues-fn
+      handler: index.createIssuesAction
+resources:
+  - key: main
+    path: static/frontend/build
+  - key: agent-resource
+    path: resource/agent
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
