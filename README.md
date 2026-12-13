@@ -85,6 +85,7 @@ test/                             Unit tests (Node's built-in test runner)
 scripts/offline-lint.cjs          Manifest + lint check that works without forge login
 docs/example-plan.json            A valid example plan
 docs/devpost.md                   Devpost submission text
+docs/video-shot-list.md           Shot list for the demo video
 docs/hackathon-notes.md           Hackathon rules and deadlines
 ```
 

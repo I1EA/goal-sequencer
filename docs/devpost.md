@@ -1,6 +1,6 @@
 # Goal Sequencer: Devpost submission text
 
-Only the demo video link is still [TODO].
+Only the demo video link is still [TODO]. All materials are in English.
 
 **Project name:** Goal Sequencer
 **Tagline:** Turn a big goal into steps in the right order, so you always know what to do first.
@@ -8,7 +8,7 @@ Only the demo video link is still [TODO].
 **Bonus prize:** Best Agents (Rovo/Assignable agents)
 **Built with:** Atlassian Forge, Forge Custom UI, React, Vite, Node.js, Rovo agent (`rovo:agent`), Rovo actions, Forge key-value storage, Jira REST API
 **Repository:** https://github.com/I1EA/goal-sequencer
-**Test site (already installed, development environment):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/f6fb0e95-9de2-4af2-a2ec-1fc7113076e2)
+**Test site (development and production installed; app version 2.1.0 deployed to both on 13 Dec 2026):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/f6fb0e95-9de2-4af2-a2ec-1fc7113076e2)
 **Installation link for judges:** https://developer.atlassian.com/console/install/20616493-0c8c-4227-b512-585c200f74fe?signature=AYABeKMlXhXXScjjbIiM7UT4ktgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB6VbRDAd7GBpD9SdYGyqVhwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDObcuhJhn2xdiGupIQIBEIA7Kzy0NxsBg51rWmZt8ZPh0bWWVdeEH3eYpCuUWdPB5sZneXdK9sluKBu06domqPAz8bfeXbidA%2B0tcHYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGN1Hbf064bHnCmq3iaKJK3AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpdwTc9BbU%2FtPLGMhAgEQgDuyxuJW%2FitbDKvxizJjpFF1IW6FUiFSWMjeqKKDyjB%2FKSf8BZsfq%2FNUDtsBHoVtk6zMXJtSukcpm6RMmgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdivRaAr6r0i7RI5qDPypPQAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwNDgndxtT8HaYwKTsCARCAOySXoQE8RN8%2Fb2mF%2FQjkPJg9DJdcKFpxt%2Fx71lOEu7XRnf9%2FQ8AYByRUiOLSYW8JmkeN%2BdNPLX7BfZ0oAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPh%2BvtiDfYCaN%2BkYk%2Fezf4v%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVQ6uopvOiaKsNfFo0IUcFpZIYyIU3kDEhDUlZ3Q7%2Bf0iFMPQDMPoU2hGHle8wmQXRPGjmqhsxgMbPy47Fbp5wpjE%3D&product=jira
 **Demo video (YouTube, under 5 minutes):** [TODO]
 
@@ -67,12 +67,20 @@ Goal Sequencer is built on Atlassian Forge, using Custom UI (React) and a Node.j
 - Show the plan as a Jira dependency timeline.
 - Offer the same agent in Confluence.
 
+## Bonus prize write-up: Best Agents (Rovo/Assignable agents)
+
+Goal Sequencer includes a `rovo:agent` module, the **Goal Sequencer** agent. It turns a goal into a Reality Check, short-term actions (30 days or less) and long-term milestones, ordered by dependency. The agent does not rely on its prompt alone: before it shows a plan it must call the `validate-plan` action, which is Forge code. The action rejects short-term items over 30 days, long-term milestones without short-term support, unknown ids and circular dependencies, and returns the dependency order. The agent fixes the plan and calls the action again, at most three times.
+
+The three actions `validate-plan`, `save-plan` and `create-jira-issues` are Forge `action` modules with plain inputs, so other Rovo agents can call them as tools too. For example, another agent can have its own plan checked by `validate-plan`, or turn a saved plan into linked Jira issues with `create-jira-issues`.
+
 ## Testing instructions for judges
 
-1. Open the installation link and install on a site with Jira and Rovo (a free Forge development site works: `forge site provision`). You must be a site admin.
-2. In Jira, open **Apps > Goal Sequencer**.
-3. Type a goal, for example "Launch a marketing campaign", and press **Plan with Rovo**. The Rovo chat opens with the Goal Sequencer agent.
-4. Read the Reality Check, Short-Term and Long-Term sections. Answer "yes" when it asks to save the plan.
-5. Back on the Goal Sequencer page press **Refresh**, and open the plan.
-6. Choose a Jira project and press **Create issues**. Open the project to see the issues and their "is blocked by" links.
-7. If Rovo is not available on the site, use **Import a plan as JSON**, press **Insert example**, then **Validate and save**.
+**Requirements:** an Atlassian Cloud site with Jira and Rovo enabled (judges' sites have Rovo, and the free Forge development site from `forge site provision` has it too). The person who installs the app must be a site admin. No other configuration, accounts, API keys or integrations are needed.
+
+1. Open the installation link, choose your site and Jira, and install the app.
+2. In Jira, open **Apps > Goal Sequencer**. The page explains how the app works.
+3. Type a goal, for example "Launch a marketing campaign", and press **Plan with Rovo**. The Rovo chat opens with the Goal Sequencer agent and the goal as the prompt.
+4. Read the Reality Check, Short-Term and Long-Term sections and the "Start with" line. Answer "yes" when the agent asks whether to save the plan.
+5. Back on the Goal Sequencer page, press **Refresh** and open the saved plan. It shows the steps in dependency order, with a bar for when each step runs.
+6. Choose a Jira project and press **Create issues**. Open the project to see one issue per step, linked with "is blocked by".
+7. If Rovo is not available on the site, use **Import a plan as JSON**, press **Insert example**, then **Validate and save**, and continue from step 5. An example plan is also in the repository at `docs/example-plan.json`.

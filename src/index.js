@@ -1,8 +1,9 @@
 import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import api, { assumeTrustedRoute } from '@forge/api';
 import { validatePlan, summarize } from './lib/validate.js';
 import { savePlan, listPlans, getPlan, deletePlan } from './lib/storage.js';
 import { accountIdOf, createIssues } from './actions.js';
+import { listProjects } from './lib/projects.js';
 
 // Rovo agent actions. Each one is a function referenced from manifest.yml.
 export { validatePlanAction, savePlanAction, createIssuesAction } from './actions.js';
@@ -30,10 +31,11 @@ resolver.define('importPlan', async ({ payload, context }) => {
 });
 
 resolver.define('listProjects', async () => {
-  const res = await api.asUser().requestJira(route`/rest/api/3/project/search?maxResults=50&orderBy=name`);
-  if (!res.ok) return { projects: [], error: `Could not list projects (HTTP ${res.status}).` };
-  const body = await res.json();
-  return { projects: (body.values || []).map((p) => ({ key: p.key, name: p.name })) };
+  // Paths are fixed strings, so assumeTrustedRoute is safe here.
+  const client = (caller) => (path) => caller.requestJira(assumeTrustedRoute(path));
+  const out = await listProjects({ asUser: client(api.asUser()), asApp: client(api.asApp()) });
+  console.log(`listProjects: ${out.projects.length} project(s) via ${out.source || 'none'}; ${(out.notes || []).join('; ')}`);
+  return { projects: out.projects, source: out.source, ...(out.error ? { error: out.error } : {}) };
 });
 
 resolver.define('createIssues', async ({ payload, context }) =>

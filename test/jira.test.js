@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createIssuesForPlan, isValidProjectKey, pickIssueType, buildDescription } from '../src/lib/jira.js';
+import { blocksLink, createIssuesForPlan, isValidProjectKey, pickIssueType, buildDescription } from '../src/lib/jira.js';
 import { validatePlan, normalizePlan } from '../src/lib/validate.js';
 
 const planInput = {
@@ -73,7 +73,12 @@ test('creates issues in dependency order and links each to its prerequisites', a
     { blocked: 'ABC-3', blockedBy: 'ABC-2' },
   ]);
   const link = calls.find((c) => c.path === '/rest/api/3/issueLink');
-  assert.deepEqual(link.body, { type: { name: 'Blocks' }, inwardIssue: { key: 'ABC-2' }, outwardIssue: { key: 'ABC-1' } });
+  // ABC-2 (S2) depends on ABC-1 (S1): S1 blocks S2. The blocker is sent as inwardIssue.
+  const linkCalls = calls.filter((c) => c.path === '/rest/api/3/issueLink');
+  assert.deepEqual(linkCalls.map((c) => c.body), [
+    { type: { name: 'Blocks' }, inwardIssue: { key: 'ABC-1' }, outwardIssue: { key: 'ABC-2' } },
+    { type: { name: 'Blocks' }, inwardIssue: { key: 'ABC-2' }, outwardIssue: { key: 'ABC-3' } },
+  ]);
 });
 
 test('retries without labels when Jira rejects them', async () => {
@@ -116,4 +121,27 @@ test('description mentions phase, schedule and prerequisites', () => {
   assert.match(text, /Short-term action/);
   assert.match(text, /day 5 to day 15/);
   assert.match(text, /Needs first: S1/);
+});
+
+test('Blocks link direction: the prerequisite blocks the dependent step', async () => {
+  // S7 needs S5 and S6; L1 needs S7. Each link must read "S7 is blocked by S5, S6" and "S7 blocks L1".
+  const plan = {
+    goal: 'Launch a small online course',
+    realityCheck: { verdict: 'actionable', summary: 'Fits in six weeks.' },
+    shortTerm: [
+      { id: 'S5', title: 'Edit course videos', durationDays: 4 },
+      { id: 'S6', title: 'Set up course landing page', durationDays: 3 },
+      { id: 'S7', title: 'Upload content and test', durationDays: 2, dependsOn: ['S5', 'S6'] },
+    ],
+    longTerm: [{ id: 'L1', title: 'Complete course launch', durationDays: 40, supportedBy: ['S7'] }],
+  };
+  const validation = validatePlan(plan);
+  assert.equal(validation.valid, true, JSON.stringify(validation.errors));
+  const { requestJira, calls } = fakeJira();
+  const out = await createIssuesForPlan({ record: { plan: normalizePlan(plan), validation, issues: null }, projectKey: 'CL', requestJira });
+  assert.equal(out.ok, true, JSON.stringify(out));
+  const key = Object.fromEntries(out.issues.map((i) => [i.planItem, i.key]));
+  const sent = calls.filter((c) => c.path === '/rest/api/3/issueLink').map((c) => `${c.body.inwardIssue.key} blocks ${c.body.outwardIssue.key}`);
+  assert.deepEqual(sent.sort(), [`${key.S5} blocks ${key.S7}`, `${key.S6} blocks ${key.S7}`, `${key.S7} blocks ${key.L1}`].sort());
+  assert.deepEqual(blocksLink('CL-5', 'CL-7'), { type: { name: 'Blocks' }, inwardIssue: { key: 'CL-5' }, outwardIssue: { key: 'CL-7' } });
 });

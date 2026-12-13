@@ -9,4 +9,4 @@ Goal Sequencer is a Forge app that runs entirely on Atlassian's infrastructure.
 - **No outside services:** the app does not send your data to any server outside Atlassian, uses no tracking or analytics, and does not sell or share data.
 - **Removal:** uninstalling the app removes its stored data from your site.
 
-Contact: imaneelayadi690@gmail.com
+Contact: please open an issue at https://github.com/I1EA/goal-sequencer/issues

@@ -19,7 +19,7 @@ export default function PlanView({ planId, onChanged, onDeleted }) {
       setProjects(p.projects || []);
       if (p.projects && p.projects[0]) setProjectKey(p.projects[0].key);
       if (p.error) setError(p.error);
-    }).catch(() => {});
+    }).catch((e) => live && setError(`Could not load Jira projects: ${e.message || e}`));
     return () => { live = false; };
   }, [planId]);
 

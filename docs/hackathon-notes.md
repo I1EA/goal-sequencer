@@ -2,7 +2,7 @@
 
 Checked on 9 Dec 2026 against the [Devpost page](https://codegeist2026.devpost.com/), its [rules](https://codegeist2026.devpost.com/rules) and [resources](https://codegeist2026.devpost.com/resources). Re-read the rules before submitting.
 
-- **Deadline:** Tuesday 22 Dec 2026, 12:00 PST (Pacific). That is 20:00 UTC, 20:00 in Morocco (UTC+0) and 21:00 in Berlin.
+- **Deadline:** Tuesday 22 Dec 2026, 12:00 PST (Pacific). That is 20:00 UTC, 21:00 in Morocco (UTC+1) and 21:00 in Berlin.
 - **Winners announced:** around 15 Feb 2027.
 - **Entry fee:** none. Free Devpost account and a free Atlassian developer site.
 - **Eligibility:** individuals who are at least the age of majority where they live, teams, and organisations. Excluded: residents of Brazil, Quebec, Russia, Belarus, Crimea, Cuba, Iran, North Korea, Syria, Sudan, Myanmar and other OFAC-sanctioned places; people on US denied or sanctions lists; Atlassian and Devpost staff and their households. Morocco is not excluded.

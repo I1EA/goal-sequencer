@@ -30,6 +30,20 @@ export function pickIssueType(project, preferred = 'Task') {
 }
 
 /**
+ * Body for a Jira "Blocks" link saying that `blockerKey` blocks `blockedKey`.
+ * Verified on Jira Cloud: the issue named as inwardIssue in the POST shows
+ * "blocks <outwardIssue>", and the outwardIssue shows "is blocked by <inwardIssue>".
+ * So the blocker goes in inwardIssue and the blocked issue in outwardIssue.
+ */
+export function blocksLink(blockerKey, blockedKey) {
+  return {
+    type: { name: 'Blocks' },
+    inwardIssue: { key: blockerKey },
+    outwardIssue: { key: blockedKey },
+  };
+}
+
+/**
  * @param {object} args
  * @param {object} args.record     stored plan record ({ plan, validation, goal })
  * @param {string} args.projectKey
@@ -88,15 +102,10 @@ export async function createIssuesForPlan({ record, projectKey, requestJira }) {
     for (const dep of step.dependsOn) {
       const prerequisite = created[dep];
       if (!prerequisite) continue;
-      // Jira "Blocks" link: outwardIssue "blocks" inwardIssue, so the inward issue "is blocked by" the outward one.
       const linkRes = await requestJira('/rest/api/3/issueLink', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          type: { name: 'Blocks' },
-          inwardIssue: { key: body.key },
-          outwardIssue: { key: prerequisite.key },
-        }),
+        body: JSON.stringify(blocksLink(prerequisite.key, body.key)),
       });
       if (linkRes.ok) links.push({ blocked: body.key, blockedBy: prerequisite.key });
       else errors.push(`Created ${body.key} but could not link it to ${prerequisite.key} (HTTP ${linkRes.status}).`);
