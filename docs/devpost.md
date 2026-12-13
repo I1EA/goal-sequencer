@@ -1,6 +1,6 @@
 # Goal Sequencer: Devpost submission text
 
-Only the demo video link is still [TODO]. All materials are in English.
+All materials are in English.
 
 **Project name:** Goal Sequencer
 **Tagline:** Turn a big goal into steps in the right order, so you always know what to do first.
@@ -8,9 +8,9 @@ Only the demo video link is still [TODO]. All materials are in English.
 **Bonus prize:** Best Agents (Rovo/Assignable agents)
 **Built with:** Atlassian Forge, Forge Custom UI, React, Vite, Node.js, Rovo agent (`rovo:agent`), Rovo actions, Forge key-value storage, Jira REST API
 **Repository:** https://github.com/I1EA/goal-sequencer
-**Test site (development and production installed; app version 2.1.0 deployed to both on 13 Dec 2026):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/f6fb0e95-9de2-4af2-a2ec-1fc7113076e2)
+**Test site (development and production installed; app version 2.3.0 deployed to both on 13 Dec 2026):** https://one-atlas-iwhy.atlassian.net (global page: https://one-atlas-iwhy.atlassian.net/jira/apps/20616493-0c8c-4227-b512-585c200f74fe/88d9f23e-2593-43d4-b0d0-6763c1a7ea07)
 **Installation link for judges:** https://developer.atlassian.com/console/install/20616493-0c8c-4227-b512-585c200f74fe?signature=AYABeKMlXhXXScjjbIiM7UT4ktgAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucB6VbRDAd7GBpD9SdYGyqVhwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDObcuhJhn2xdiGupIQIBEIA7Kzy0NxsBg51rWmZt8ZPh0bWWVdeEH3eYpCuUWdPB5sZneXdK9sluKBu06domqPAz8bfeXbidA%2B0tcHYAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGN1Hbf064bHnCmq3iaKJK3AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMpdwTc9BbU%2FtPLGMhAgEQgDuyxuJW%2FitbDKvxizJjpFF1IW6FUiFSWMjeqKKDyjB%2FKSf8BZsfq%2FNUDtsBHoVtk6zMXJtSukcpm6RMmgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAdivRaAr6r0i7RI5qDPypPQAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwNDgndxtT8HaYwKTsCARCAOySXoQE8RN8%2Fb2mF%2FQjkPJg9DJdcKFpxt%2Fx71lOEu7XRnf9%2FQ8AYByRUiOLSYW8JmkeN%2BdNPLX7BfZ0oAgAAAAAMAAAQAAAAAAAAAAAAAAAAAPh%2BvtiDfYCaN%2BkYk%2Fezf4v%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADIVQ6uopvOiaKsNfFo0IUcFpZIYyIU3kDEhDUlZ3Q7%2Bf0iFMPQDMPoU2hGHle8wmQXRPGjmqhsxgMbPy47Fbp5wpjE%3D&product=jira
-**Demo video (YouTube, under 5 minutes):** [TODO]
+**Demo video (YouTube, under 5 minutes):** https://youtu.be/oyO8y6Rn4Sk
 
 ## Inspiration
 
@@ -39,13 +39,13 @@ Goal Sequencer is built on Atlassian Forge, using Custom UI (React) and a Node.j
 - Forge key-value storage keeps one plan record per user, keyed by account id from the Forge context.
 - A Custom UI global page (Vite and React) shows saved plans. It opens the agent in Rovo chat with `rovo.open`, and has an import box for plans written elsewhere.
 - Issue creation runs in dependency order, stops at the first failure so no step is created without its prerequisites, and records what it created so a retry cannot duplicate issues.
-- 42 unit tests cover the rules, storage isolation between users, issue and link creation, and the agent action handlers.
+- 50 unit tests cover the rules, storage isolation between users, issue and link creation, and the agent action handlers.
 
 ## Challenges
 
 - **Language models do not reliably obey rules like "30 days or less".** The fix was to stop relying on the prompt alone. The agent proposes, the validator decides, and the agent has to repair the plan until it passes.
 - **Rovo action inputs are plain strings, numbers and booleans.** The plan travels as one JSON string, so the validator reports errors in plain language that the agent can act on.
-- **Direction of Jira "Blocks" links** is easy to get backwards. A test fixes the direction: the dependent issue is the inward issue and "is blocked by" its prerequisite.
+- **Direction of Jira "Blocks" links** is easy to get backwards. A test fixes the direction: the prerequisite is sent as the inward issue, so the dependent issue shows "is blocked by" its prerequisite.
 - **Partial failure when creating issues.** Creating issues for steps whose prerequisites failed would give a misleading board, so creation stops at the first failure and the result says which steps exist.
 
 ## Accomplishments
